@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monstre</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!--
+    Model: lag en monster-liste med navn, styrke og humør
+    View: vis listen over monstre(jeg velger på siden)
+    Controller: lag funksjoner for å:
+    - Få alle monstre til å bli sinna
+    - Fjerne svake monstre(styrke under 5)
+    -->
+
+    <script>
+
+        //Model
+        let model = {
+            monsters: [
+            {name: "Salvador", strength: 4, mood: "happy"},
+            {name: "Dom", strength: 8, mood: "angry"},
+            {name: "Zorg", strength: 6, mood: "happy"} 
+
+
+            ]
+        }; 
+
+        //View
+        vis(); 
+
+        function vis() {
+            let html = "<h2>Monster tar over verden</h2>"; 
+ 
+            //Knapper 
+            html += `
+            <button onclick="gjørSinte()">Gjør alle sinte</button> 
+            <button onclick="fjernSvake()">Fjern alle svake monstre</button>
+            <br><br> 
+            `; 
+
+            //Loop gjennom alle monstre 
+            for(let i = 0; i < model.monsters.length; i++) {
+                //Henter et monster av gangen 
+                let m = model.monsters[i]; 
+
+                //Viser monsteret 
+                html += `
+                <div>
+                    🧌${m.name} | 💪🏼${m.strength} | 👿${m.mood}
+
+                    </div>
+                `; 
+            }
+            //Setter html inn på siden
+            document.getElementById("app").innerHTML = html; 
+        }
+
+
+        //Controller 
+        function gjørSinte() {
+            //Går gjennom alle monstre 
+            for (let i = 0; i < model.monsters.length; i++) {
+
+            if (model.monsters[i].mood === "happy") {
+                model.monsters[i].mood = "angry"; 
+              }
+         }
+         vis(); 
+     }
+
+
+        function fjernSvake() {
+            //Går baklengs 
+            for (let i = model.monsters.length - 1; i >= 0; i--) {
+
+                if (model.monsters[i].strength < 5) {
+                    //Fjerner monsteret fra array 
+                    model.monsters.splice(i, 1); 
+                }
+            }
+            vis(); 
+        }
+
+       
+
+    </script>
+</body>
+</html>

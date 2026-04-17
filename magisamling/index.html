@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magisamling</title>
+</head>
+
+<body>
+
+    <div id="app"></div>
+
+    <!--
+Du er en trollmann som samler magiske spells!
+- Model: Lag en Spell-liste med navn, kraft (power) og element (ild, vann, jord, luft).
+- View: List opp alle spells sortert etter element.
+- Controller: Lag funksjoner for å:
+Legge til nye spells.
+Kaste (bruke) en spell: Fjern den fra lista etter bruk.
+-->
+
+    <script>
+
+        //Model
+        const model = {
+            //Referanse til HTML-elementet vi skriver til 
+            app: document.getElementById("app"),
+            //MIdlertidig lagring av input fra bruker
+            viewState: {
+                spells: {
+                    navn: "",
+                    element: "",
+                    power: ""
+                }
+            },
+
+            //Selve dataen -> liste med spells 
+            data: {
+                spells: [
+                    { navn: "Lightning strike", element: "luft", power: "Et kraftig lyn slår ned fra himmelen" },
+                    { navn: "Frost shield", element: "vann", power: "Du blir omgitt av et iskaldt skjold" },
+                    { navn: "Tidal crash", element: "vann", power: "En massiv bølge skyller over deg" },
+                    { navn: "Root trap", element: "jord", power: "Røtter vokser fra bakken du står på og tvinner seg rundt deg" },
+                    { navn: "Phoenix flame", element: "ild", power: "Flammer fra en føniks brenner og helbreder" }
+                ]
+
+            }
+
+        };
+
+        //View 
+        vis();
+
+        function vis() {
+
+            let html = "";
+
+            //Knapper 
+            html = /*HTML*/ `
+            <h2>Samling av magiske spells</h2>
+            <input onchange="model.viewState.spells.navn= this.value" placeholder="Navn">
+            <input onchange="model.viewState.spells.element= this.value" placeholder="Element">
+            <input onchange="model.viewState.spells.power= this.value" placeholder="Power">
+            <br><br>
+        
+        
+            <button onclick="createNewSpell()">Create a new spell</button> 
+            <button onclick="useSpell()">Use a spell</button>
+            <br><br> 
+            `;
+
+            //Loop gjennom alle spells 
+            for (let i = 0; i < model.data.spells.length; i++) {
+                //Henter en spell om gangen 
+                let s = model.data.spells[i];
+
+                //Legger til i HTML 
+                html += `
+                <div>
+                    ${s.navn} | ${s.element} | ${s.power}
+
+                    </div>
+                `;
+
+            }
+            //Oppdaterer siden 
+            model.app.innerHTML = html;
+        }
+
+
+
+
+        //Controller 
+        function createNewSpell() {
+
+            //Tar verdier fra vievState og legger inn i array 
+            model.data.spells.push({
+                navn: model.viewState.spells.navn,
+                element: model.viewState.spells.element,
+                power: model.viewState.spells.power
+            })
+
+            vis();
+            //Nullstill input 
+            clearViewState(); 
+        }
+
+        //Nullstiller input-feltene(i model)
+        function clearViewState() {
+
+            model.viewState.spells = {
+                navn: "",
+                element: "",
+                power: ""
+            }
+
+        }
+
+        function useSpell() {
+
+            //Splice(0, 1) = fjern første element i lista 
+            return model.data.spells.splice(0, 1),
+                alert("Du brukte en spell for å ta ned fienden, du kan ikke bruke den samme igjen"),
+
+                vis();
+        }
+
+    </script>
+
+</body>
+
+</html>

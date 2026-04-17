@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzabakeren</title>
+</head>
+<body>
+    <div id="app"></div>
+
+    <!--
+    Model: lag en pizza-liste med navn, ingredienser(array) og pris
+    View: Vis menyen og dagens bestillinger
+    Controller: Lag funksjoner for å ->
+    - Regne ut totalpris for alle bestillinger 
+    - Hvis en pizza er over 200kr, legg inn en alert
+    -->
+
+    <script>
+
+        //Model
+        //Array med objekter(liste over pizzaer)
+        let model = {
+            meny: [
+            {navn: "Nummer 1", ingredienser: ["pepperoni", "ost", "løk"], pris: 199},
+            {navn: "Nummer 2", ingredienser: ["ost", "tomatsaus"], pris: 180},
+            {navn: "Nummer 3", ingredienser: ["kjøttdeig", "rød paprika", "ost", "løk"], pris: 199},
+            {navn: "Nummer 4", ingredienser: ["marinert kylling", "bbq-saus", "mais", "paprika"], pris: 210},
+            {navn: "Nummer 5", ingredienser: ["biffkjøtt", "skinke", "paprika", "ost", "løk"], pris: 210}
+            ], 
+
+            //Liste over bestillinger(starter tom)
+            bestillinger: []
+        }; 
+
+        //View 
+        vis(); 
+        function vis() {
+            //Html som string 
+            let html = "<h2>Pizzameny</h2>"; 
+
+            html += `
+            <button onclick="visMeny()">Vi meny</button>
+            <button onclick="visBestillinger()">Vis dagens bestillinger</button> 
+            <br><br> 
+            `; 
+
+            //Setter HTML inn i siden
+            document.getElementById("app").innerHTML = html; 
+        }
+
+        //Controller 
+        function visMeny() {
+            let html = "<h2>Meny</h2>"; 
+
+            //Loop gjennom alle pizzaene 
+            for (let i = 0; i < model.meny.length; i++) {
+                //Henter en pizza om gangen 
+                let p = model.meny[i]; 
+
+                //Legger til HTML for hver pizza 
+                html += `
+                <div>
+                    ${p.navn} - ${p.pris} kr
+                    <button onclick="bestill(${i})">Bestill</button> 
+                    <div>
+                `; 
+            }
+          
+            html += `<button onclick="vis()">Tilbake</button>`;
+
+            //Oppdaterer skjermen 
+            document.getElementById("app").innerHTML = html; 
+
+        }
+
+      function bestill(index) {
+      //Finner riktig pizza basert på index 
+      let pizza = model.meny[index];
+
+      if (pizza.pris < 200) {
+        alert(`Du har bestilt pizza ${pizza.navn}`);
+      } else if (pizza.pris > 200) {
+        alert("Er du sikker på luksuspizza?");
+      }
+
+      //Legger inn pizzaen i bestillingsliste 
+      model.bestillinger.push(pizza);
+    }
+
+        function visBestillinger() {
+            let html = "<h2>Bestillinger</h2>"; 
+
+            let total = 0; 
+
+            //Loop gjennom alle bestillinger 
+            for (let i = 0; i < model.bestillinger.length; i++) {
+                let p = model.bestillinger[i]; 
+
+                //Viser hver bestilling 
+                html += `<div>${p.navn} - ${p.pris} </div>`; 
+                
+                total += p.pris; 
+            }
+            html += `<h3>Dagens bestillinger: ${total}</h3>`; 
+            html += `<button onclick="vis()">Tilbake</button>`; 
+
+            document.getElementById("app").innerHTML = html; 
+        }
+
+    </script>
+</body>
+</html>
